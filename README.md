@@ -3,7 +3,7 @@ A secure, open-source, local-first AI assistant built with TypeScript, featuring
 
 
 ````markdown
-```text
+
    _____ __         ____  ______                ___
   / ___// /_  ___  / / / / ____/_______  ____ ___  / (_)___
   \__ \/ __ \/ _ \/ / / / / __/ ___/ _ \/ __ `__ \/ / / __ \
