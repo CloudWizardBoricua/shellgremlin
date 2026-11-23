@@ -1,0 +1,12 @@
+{
+  "state": "not-enforced",
+  "readOnlyByDefault": true,
+  "criticalActionsRequireExplicitUserAuthorization": true,
+  "secretsNeverInLogs": true,
+  "crossWorkspaceAccessRequiresAuthorization": true,
+  "externalPublicationRequiresAuthorization": true,
+  "autoInstallDependencies": false,
+  "autoStartServices": false,
+  "autoContactOtherUsers": false,
+  "noUntrustedCodeExecution": true
+}

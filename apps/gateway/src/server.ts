@@ -1,4 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { createFeatureRegistry } from "../../core/src/feature-registry.ts";
 import Fastify from "fastify";
 
 interface GatewayOptions {
@@ -49,6 +51,25 @@ export function buildGateway(options: GatewayOptions) {
     service: "shellgremlin-gateway",
     status: "ok",
   }));
+
+  // Read-only feature discovery.
+  // Authentication is enforced by the existing gateway hook.
+  const manifest = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../shellgremlin-blueprint-v2/manifest.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+
+  const registry = createFeatureRegistry(manifest);
+
+  gateway.get("/v1/features", async () => ({
+    features: registry.list(),
+  }));
+
 
   // Validate requests without executing agent operations.
   gateway.post(

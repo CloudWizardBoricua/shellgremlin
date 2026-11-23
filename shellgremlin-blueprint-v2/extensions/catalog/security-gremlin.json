@@ -1,0 +1,12 @@
+{
+  "id": "security-gremlin",
+  "version": "0.0.0-scaffold",
+  "description": "Read-only security diagnostics",
+  "state": "not-implemented",
+  "requestedPermissions": [
+    "workspace:read"
+  ],
+  "background": false,
+  "optionalDependencies": [],
+  "executionEnabled": false
+}

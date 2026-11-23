@@ -1,0 +1,13 @@
+{
+  "state": "non-enforced-planning-targets",
+  "freeDiskFloorMiB": 2048,
+  "runtimeBudgetMiB": 512,
+  "logTargetMiB": 64,
+  "traceTargetMiB": 64,
+  "cacheTargetMiB": 128,
+  "temporaryTargetMiB": 128,
+  "databaseTargetMiB": 128,
+  "maxConcurrentJobs": 2,
+  "defaultTimeoutSeconds": 600,
+  "note": "These are NOT hard quotas. Actual disk usage depends on Codespace size, existing repo, dependencies and runtime behavior."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "script-gremlin",
+  "version": "0.0.0-scaffold",
+  "description": "Curated scripts catalog",
+  "state": "not-implemented",
+  "requestedPermissions": [
+    "scripts:list"
+  ],
+  "background": false,
+  "optionalDependencies": [],
+  "executionEnabled": false
+}

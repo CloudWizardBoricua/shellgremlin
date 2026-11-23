@@ -2,23 +2,23 @@
 
 <img src="assets/shellgremlin-banner.svg" alt="ShellGremlin — your terminal, your rules. Neon blue and cyan branding with the Cyber Gremlin mascot." width="100%" />
 
-**A local-first AI assistant in the making. Built for your terminal. Designed around your control.**
+**A local-first engineering assistant in the making. Built for your terminal. Designed around your control.**
 
 `TypeScript` · `Node.js 26` · `pnpm` · `OpenTUI` · `Fastify` · `Security-first development`
 
-**Current state:** Working terminal UI and authenticated *in-process* gateway · **31 passing tests** at the Phase 2 checkpoint
+**Current state:** Working terminal UI, authenticated in-process gateway, read-only feature catalog, and a non-executing Guard policy evaluator · **59 passing tests**
 
 </div>
 
 ---
 
-## Development progress
+## Current development status
 
 <div align="center">
-  <img src="assets/progress.svg" alt="ShellGremlin estimated implementation progress: 22% overall. Phase 1 Foundation 100%, Phase 2 Core Application 100%, Phase 3 GremlinGuard 0%." width="100%" />
+  <img src="assets/progress.svg" alt="ShellGremlin status: Phase 1 and Phase 2 milestone scopes complete; Phase 3 security and feature-registry foundations in progress. The historical 22% overall estimate is not a measured completion score." width="100%" />
 </div>
 
-> **Checkpoint: Phase 2 complete (November 22, 2026).** The **22% overall** figure is a planning estimate, not an independently measured code-completion percentage. Completed phases describe their **defined milestone scope**, not production readiness.
+> **Verified locally: November 23, 2026.** `pnpm typecheck` passes and `pnpm test` reports **59 passing / 0 failing / 0 skipped**. Phase 1 and Phase 2 refer to their defined milestone scopes, not production readiness. The **22% overall** figure shown in the graphic is a historical planning estimate, not a measured completion score.
 
 ## What works today
 
@@ -28,13 +28,15 @@
 | **Command-line interface** | `shellgremlin tui` launches the dashboard in a Codespace where the local command has been registered. `Q` exits. |
 | **Local gateway** | Fastify runs **in process** using its request-injection interface. **No HTTP listener is started.** |
 | **Authentication** | Cryptographically generated 256-bit bearer token; unauthorized health checks are rejected. Tokens are held in process memory for the session. |
+| **Feature catalog** | Authenticated, read-only `GET /v1/features` returns 34 roadmap records; every feature remains disabled. |
+| **Gremlin Guard** | Pure policy evaluator with fail-closed input checks and typed immutable principal/workspace permission contracts. Decisions do not authorize or execute operations. |
 | **Request validation** | Agent request endpoint rejects malformed input and unexpected fields. Valid requests return **501 Not Implemented**; no agent work is executed. |
 | **Session lifecycle** | Authenticated gateway startup and explicit shutdown, including keyboard-driven cleanup. |
-| **Testing** | **31 automated tests passing** at the Phase 2 checkpoint; strict TypeScript typecheck passes. |
+| **Testing** | **59 automated tests passing**; strict TypeScript typecheck passes. |
 
 ### Not implemented yet
 
-**GremlinGuard policy enforcement**, AI model/agent execution, persistent memory, MCP tool execution, credential-vault integration, WebSocket transport, and a networked gateway are **planned**, not operational. Status displays intentionally distinguish working components from future capabilities.
+Persistent identity and workspace authorization, Safe Mode storage, approval records, audit logging, Guard enforcement at an execution boundary, AI model/agent execution, MCP tool execution, credential-vault integration, WebSocket transport, and a networked gateway are **not implemented**. The Guard evaluator is a foundation only: it is not connected to trusted persistent identity or an execution path. All 34 catalog features remain disabled.
 
 ## Quick start
 
@@ -60,7 +62,7 @@ shellgremlin --help
 
 > `shellgremlin` was registered as a development command in the original Codespace; a fresh clone does **not** automatically install it globally. **`pnpm dev` is the supported repository-local launch command for now.** No npm package has been published.
 
-## Architecture at the Phase 2 checkpoint
+## Current architecture
 
 ```text
 ┌────────────────────────────────────────────────────────────┐
@@ -77,17 +79,18 @@ shellgremlin --help
 │                 Fastify gateway (in-process)               │
 │            Internal request injection; no port            │
 │                                                            │
-│  Bearer authentication → strict schema validation         │
-│                 │                         │                │
-│              GET /health       POST /v1/agent/requests     │
-│                 │                         │                │
-│               200 OK               501 Not Implemented     │
+│  Bearer authentication → validated requests                │
+│          │                    │                    │        │
+│      GET /health       GET /v1/features    POST /v1/agent/requests
+│          │                    │                    │        │
+│        200 OK          34 disabled records   501 Not Implemented
 └────────────────────────────────────────────────────────────┘
 
-       PLANNED: GremlinGuard · Agent · Memory · MCP · WS
+  Core: read-only registry · Guard policy evaluator (no execution)
+  NOT IMPLEMENTED: approvals · persistent identity · agent · memory · MCP
 ```
 
-**Security boundary today:** Model and tool execution are not wired in, and the gateway does not start a listening socket. Future networking, human approval, and sandbox controls need their own implementation and security reviews.
+**Security boundary today:** The gateway authenticates requests and does not start a listening socket. The Guard classifies requests but does not establish trusted identity, persist approvals, or authorize execution. Model and tool execution are not wired in. Future networking, human approval, and sandbox controls need their own implementation and security reviews.
 
 ## Project structure
 
@@ -104,7 +107,9 @@ shellgremlin/
 │   │   └── test/
 │   └── gateway/
 │       ├── src/                 # Fastify, tokens, validation, lifecycle
-│       └── test/                # authentication and security tests
+│       └── test/                # gateway, registry, and Guard tests
+├── apps/core/src/               # feature registry and Guard evaluator
+├── shellgremlin-blueprint-v2/   # planning manifest and feature descriptors
 ├── assets/                      # README artwork (add via GitHub)
 ├── progressnotes.md             # ongoing development debriefs
 ├── pnpm-workspace.yaml
@@ -119,7 +124,7 @@ pnpm test
 pnpm run typecheck
 ```
 
-The Phase 2 verification recorded **31 passed / 0 failed** and a clean TypeScript check. These are local test results, **not** a claim of independent security certification or production readiness.
+The latest local verification recorded **59 passed / 0 failed / 0 skipped** and a clean TypeScript check. These are local test results, **not** a claim of independent security certification or production readiness.
 
 ## Roadmap
 
@@ -127,8 +132,9 @@ The Phase 2 verification recorded **31 passed / 0 failed** and a clean TypeScrip
 | :-- | :--: | :-- |
 | **Phase 1 — Foundation** | **Complete** | Node.js, pnpm workspace, TypeScript, OpenTUI compatibility. |
 | **Phase 2 — Core application** | **Complete** | Cyber Gremlin dashboard, CLI entry point, authenticated in-process Fastify gateway, lifecycle, tests. |
-| **Phase 3 — GremlinGuard** | **Next** | Default-deny tool authorization, human approvals, scoped permissions, fail-closed behavior, security regression tests. |
-| **Later milestones** | Planned | Modular agent engine, memory, MCP adapters, local authenticated transport, packaging, cross-platform hardening. |
+| **Phase 3 — Core foundations** | **In progress** | Read-only feature registry and route; Guard policy evaluator and trusted-context contracts. Persistent identity, approvals, audit, and execution boundary remain future work. |
+| **Next — Safe foundations** | Planned | Finalize feature-catalog packaging and Guard trust-boundary contracts; add focused failure/abuse tests. Keep all execution disabled. |
+| **Later milestones** | Planned | Local configuration/persistence, onboarding and Identity Forge, then incremental TUI integration. AI, scripts, MCP execution, networking, and automation remain gated on security foundations. |
 
 ## The Cyber Gremlin
 

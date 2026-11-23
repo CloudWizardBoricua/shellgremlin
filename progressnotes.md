@@ -92,6 +92,47 @@ Phase 3 — GremlinGuard Security Foundation
 - Authentication and request validation are tested.
 - Human authorization and tool execution security remain future work.
 
+## Phase 3 — Gremlin Guard Hardening
+
+### Development Log — 2026-11-23
+
+### Completed
+- Re-verified the repository baseline: 50 tests passing and TypeScript typecheck passing.
+- Added strict canonical validation for Guard action IDs, workspace IDs, target lists, request IDs, expiry, and normalized arguments.
+- Added immutable trusted-principal and trusted-workspace-permission context contracts for server-owned authorization state.
+- Added trusted-context Guard evaluation while preserving the existing policy evaluator API.
+- Extended negative tests for malformed IDs, target paths, prototype-sensitive argument keys, expired authorization, malformed context, duplicate permissions, and trusted Safe Mode behavior.
+- Kept the agent execution route at HTTP 501.
+
+### Verification
+- TypeScript typecheck: PASS.
+- Automated tests: 59 passed, 0 failed, 0 skipped.
+
+### Remaining Security Work
+- Persist Safe Mode and approval state in trusted storage.
+- Bind approvals to exact immutable action intents and expiry.
+- Enforce Guard at a single execution dispatch boundary.
+- Implement audit, cancellation, filesystem, process, and resource limits before any privileged execution.
+
+## Next Work Session — 2026-11-24
+
+### Goal
+Advance the Phase 3 foundations without enabling agent, command, filesystem-write, or other privileged execution.
+
+### Ordered plan
+1. **Preflight the branch and pending files.** Confirm the intended base/branch, inspect tracked and untracked changes, preserve all backup files, and identify the exact intended commit scope. Do not stage broadly.
+2. **Finalize feature-catalog packaging.** Trace the `/v1/features` manifest loading path and its tests; decide the minimal tracked runtime source-of-truth so discovery is predictable in a checkout. Add focused tests for missing, malformed, and unexpected catalog data. Keep all entries disabled and avoid exposing internal paths.
+3. **Close Guard contract edge cases.** Review the trusted-context evaluator against forged/malformed nested objects and mutated context; ensure invalid values deny rather than throw. Add focused tests for workspace/action confusion and malformed permission entries. Keep approval-required decisions non-authorizing and do not add a dispatch path.
+4. **Regression and documentation gate.** Run `pnpm typecheck`, `pnpm test`, and `git diff --check`; confirm `/v1/agent/requests` remains 501 and report exact results. Update the journal only with observed outcomes.
+
+### Explicit non-goals
+- No execution route, shell/process runner, filesystem mutation, persistent approval system, network listener, daemon, new dependency, or feature activation.
+- No cleanup or deletion of existing `.bak` / `.backup` files.
+- No claims that the Guard context contracts provide authenticated identity or production authorization.
+
+### Completion condition
+Catalog discovery remains authenticated and read-only; malformed catalog/security inputs fail closed; existing CLI/gateway behavior and all tests remain green.
+
 
 ## Phase 2 — Final Verification and Completion
 

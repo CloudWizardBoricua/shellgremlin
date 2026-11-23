@@ -1,0 +1,12 @@
+{
+  "id": "system-gremlin",
+  "version": "0.0.0-scaffold",
+  "description": "Local system health",
+  "state": "not-implemented",
+  "requestedPermissions": [
+    "system:read"
+  ],
+  "background": false,
+  "optionalDependencies": [],
+  "executionEnabled": false
+}

@@ -1,0 +1,13 @@
+{
+  "id": "github-gremlin",
+  "version": "0.0.0-scaffold",
+  "description": "GitHub repository read-only diagnostics",
+  "state": "not-implemented",
+  "requestedPermissions": [
+    "github:read",
+    "repository:read"
+  ],
+  "background": false,
+  "optionalDependencies": [],
+  "executionEnabled": false
+}

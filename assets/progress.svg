@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title description">
-  <title id="title">ShellGremlin development progress</title>
-  <desc id="description">Neon-themed development progress dashboard. Overall implementation estimate 22%. Phase 1 Foundation 100% complete; Phase 2 Core Application 100% complete; Phase 3 GremlinGuard 0%, next. Phase 4 and later planned.</desc>
+  <title id="title">ShellGremlin development status</title>
+  <desc id="description">Neon-themed development status dashboard. The 22% overall estimate is historical and not measured. Phase 1 Foundation and Phase 2 Core Application milestone scopes are complete. Phase 3 security and feature-registry foundations are in progress; no agent execution is enabled.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#080c17"/><stop offset=".58" stop-color="#0b1428"/><stop offset="1" stop-color="#071624"/></linearGradient>
     <linearGradient id="bar" x1="0" x2="1"><stop stop-color="#2ee7f7"/><stop offset="1" stop-color="#7280ff"/></linearGradient>
@@ -14,7 +14,7 @@
   <text x="60" y="61" font-size="17" font-family="monospace" fill="#61eaff" letter-spacing="4">SHELLGREMLIN // DEVELOPMENT TRACKER</text>
   <text x="60" y="106" font-size="36" font-family="Arial, sans-serif" font-weight="800" fill="#ecfaff">BUILD STATUS</text>
   <rect x="871" y="44" rx="17" width="272" height="75" fill="#0a2636" stroke="#255b78" stroke-width="1.5"/>
-  <text x="892" y="71" font-size="13" font-family="monospace" fill="#a7d1e6" letter-spacing="2">OVERALL ESTIMATE</text>
+  <text x="892" y="71" font-size="13" font-family="monospace" fill="#a7d1e6" letter-spacing="2">HISTORICAL ESTIMATE</text>
   <text x="892" y="104" font-size="32" font-family="Arial,sans-serif" font-weight="800" fill="#5effcf">22%</text>
   <text x="967" y="104" font-size="13" font-family="monospace" fill="#c5d8e5">IMPLEMENTED*</text>
   <text x="60" y="160" font-family="monospace" font-size="16" fill="#a7bbd1">MILESTONE</text>
@@ -31,14 +31,14 @@
   <rect x="60" y="367" width="900" height="22" rx="11" fill="#12243b" stroke="#244961" stroke-width="1.5"/>
   <rect x="60" y="367" width="900" height="22" rx="11" fill="url(#bar)" filter="url(#softGlow)"/>
   <text x="1010" y="386" font-size="29" font-weight="800" font-family="Arial,sans-serif" fill="#50efca">100%</text>
-  <text x="60" y="410" font-size="14" font-family="monospace" fill="#9fb6ca">Cyber Gremlin TUI • Authenticated in-process Fastify • 31 tests</text>
+  <text x="60" y="410" font-size="14" font-family="monospace" fill="#9fb6ca">Cyber Gremlin TUI • Authenticated in-process Fastify • Agent route remains 501</text>
   <!-- Third phase -->
-  <text x="60" y="466" font-size="22" font-family="Arial,sans-serif" font-weight="700" fill="#f0fbff">03  GremlinGuard</text>
+  <text x="60" y="466" font-size="22" font-family="Arial,sans-serif" font-weight="700" fill="#f0fbff">03  Security &amp; registry foundations</text>
   <rect x="60" y="487" width="900" height="22" rx="11" fill="#12243b" stroke="#244961" stroke-width="1.5"/>
   <path d="M62 498H958" stroke="#286077" stroke-width="2" stroke-dasharray="5 9"/>
-  <text x="1010" y="507" font-size="29" font-weight="800" font-family="Arial,sans-serif" fill="#ffce70">0%</text>
-  <text x="60" y="531" font-size="14" font-family="monospace" fill="#9fb6ca">NEXT • Default-deny authorization • Human approvals • Policy tests</text>
+  <text x="1010" y="507" font-size="24" font-weight="800" font-family="Arial,sans-serif" fill="#ffce70">ACTIVE</text>
+  <text x="60" y="531" font-size="14" font-family="monospace" fill="#9fb6ca">Registry + policy evaluator • 59 tests • No execution or approvals enabled</text>
   <path d="M60 554H1140" stroke="#2e5167" stroke-width="1.5"/>
   <text x="60" y="581" font-size="13" font-family="monospace" fill="#8fa8bc">*Overall progress is an approximate planning estimate, not a production-readiness score.</text>
-  <text x="1140" y="581" text-anchor="end" font-size="13" font-family="monospace" fill="#56c6ec">PHASE 2 CHECKPOINT // NOV 2026</text>
+  <text x="1140" y="581" text-anchor="end" font-size="13" font-family="monospace" fill="#56c6ec">PHASE 3 FOUNDATION // NOV 2026</text>
 </svg>

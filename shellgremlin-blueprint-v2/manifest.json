@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 2,
+  "status": "planning-scaffold-not-implemented",
+  "implementationProgressEstimatePercent": 22,
+  "roadmap": [
+    {
+      "decision": 1,
+      "id": "neon-theme",
+      "title": "Centralized neon theme",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 2,
+      "id": "onboarding",
+      "title": "Guided first-run onboarding",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 3,
+      "id": "gremlin-identity",
+      "title": "Personal Gremlin identity",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 4,
+      "id": "specializations",
+      "title": "Technical specialization profiles",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 5,
+      "id": "toolkit",
+      "title": "On-demand setup and repair toolkit",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 6,
+      "id": "personality",
+      "title": "Configurable personality and quiet hours",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 7,
+      "id": "daily-goals",
+      "title": "Daily goals and reviews",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 8,
+      "id": "project-hub",
+      "title": "Projects and milestones",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 9,
+      "id": "script-center",
+      "title": "Approved reusable scripts",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 10,
+      "id": "memory-vault",
+      "title": "Scoped memory vault",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 11,
+      "id": "automation-scheduler",
+      "title": "Automation scheduling",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 12,
+      "id": "recovery-vault",
+      "title": "Configuration recovery",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 13,
+      "id": "skills-center",
+      "title": "Curated skills center",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 14,
+      "id": "resource-intelligence",
+      "title": "Resource and cost intelligence",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 15,
+      "id": "foundation-first",
+      "title": "Foundation-first sequencing",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 16,
+      "id": "codespaces-storage",
+      "title": "Codespaces-local storage",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 17,
+      "id": "gremlin-guard",
+      "title": "Permission-based guard",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 18,
+      "id": "background-runtime",
+      "title": "Single managed runtime",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 19,
+      "id": "command-center",
+      "title": "CLI and dashboard command center",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 20,
+      "id": "ai-adapters",
+      "title": "Multi-provider AI adapters",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 21,
+      "id": "proving-grounds",
+      "title": "Testing and evaluation",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 22,
+      "id": "mission-control",
+      "title": "Resumable mission control",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 23,
+      "id": "diagnostics",
+      "title": "Structured diagnostics",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 24,
+      "id": "security-profiles",
+      "title": "Security profiles",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 25,
+      "id": "managed-updates",
+      "title": "Reviewed updates",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 26,
+      "id": "secrets-integration",
+      "title": "Codespaces secrets integration",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 27,
+      "id": "context-intelligence",
+      "title": "Scoped context retrieval",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 28,
+      "id": "emergency-stop",
+      "title": "Persistent safe mode and emergency stop",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 29,
+      "id": "backup-recovery",
+      "title": "Encrypted manual backups and guided restore",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 30,
+      "id": "development-journal",
+      "title": "Development journal and evidence",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 31,
+      "id": "alert-center",
+      "title": "Prioritized alerts",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 32,
+      "id": "resilience-mode",
+      "title": "AI-independent degraded mode",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 33,
+      "id": "workspace-isolation",
+      "title": "Workspace isolation",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    },
+    {
+      "decision": 34,
+      "id": "resource-governor",
+      "title": "Execution and spending limits",
+      "state": "approved-plan",
+      "implemented": false,
+      "verified": false
+    }
+  ],
+  "otherDecisions": [
+    {
+      "decision": 35,
+      "state": "deferred",
+      "title": "Unified Approval Queue"
+    },
+    {
+      "decision": 36,
+      "state": "approved-plan",
+      "title": "Curated Extension Center"
+    },
+    {
+      "decision": 37,
+      "state": "not-approved",
+      "title": "Extension activation strategy"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "developer-guides",
+      "state": "discussed-not-approved-for-implementation"
+    },
+    {
+      "id": "gremlin-commons",
+      "state": "discussed-not-approved-for-implementation"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Future runtime artifacts must stay out of Git
+/runtime/
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+*.jsonl
+*.tar.gz
+*.zip
+.env
+.env.*

@@ -1,0 +1,12 @@
+{
+  "id": "devops-gremlin",
+  "version": "0.0.0-scaffold",
+  "description": "Build and CI diagnostics",
+  "state": "not-implemented",
+  "requestedPermissions": [
+    "workspace:read"
+  ],
+  "background": false,
+  "optionalDependencies": [],
+  "executionEnabled": false
+}
