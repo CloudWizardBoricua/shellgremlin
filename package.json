@@ -1,0 +1,19 @@
+{
+  "name": "shellgremlin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.4.0"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "node --experimental-strip-types --input-type=module -e \"const { startShellGremlin } = await import('./apps/cli/src/index.ts'); await startShellGremlin();\"",
+    "test": "node --experimental-strip-types --test apps/cli/test/*.test.mjs apps/gateway/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "5.9.3"
+  }
+}
