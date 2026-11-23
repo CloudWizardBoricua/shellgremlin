@@ -11,7 +11,7 @@ A secure, open-source, local-first AI assistant built with TypeScript, featuring
 /____/_/ /_/\___/_/_/  \____/_/   \___/_/ /_/ /_/_/_/_/ /_/
 
 
-       /\                           /\
+       /\                         /\
       /  \__                   __/  \
      /      \__  .-""""-.  __/      \
     /          \/  _  _  \/          \
